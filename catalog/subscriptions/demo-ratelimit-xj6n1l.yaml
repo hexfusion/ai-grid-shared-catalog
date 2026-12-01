@@ -1,0 +1,46 @@
+apiVersion: maas.opendatahub.io/v1alpha1
+kind: MaaSSubscription
+metadata:
+  annotations:
+    ai-grid/version: "1"
+    maas.opendatahub.io/retain-api-keys-on-delete: "true"
+    openshift.io/description: Granite with a 300 tokens/minute limit, to show token
+      rate limiting
+    openshift.io/display-name: demo-ratelimit
+  name: demo-ratelimit-xj6n1l
+  namespace: models-as-a-service
+spec:
+  modelRefs:
+  - name: granite-3-3-2b
+    namespace: models-as-a-service
+    tokenRateLimits:
+    - limit: 300
+      window: 1m
+  organization:
+    id: 42c3e46f-2477-44d7-a85b-d3b43f6b31fa
+  owner:
+    groups:
+    - name: 42c3e46f-2477-44d7-a85b-d3b43f6b31fa/ai-grid-users
+    users: []
+  priority: 0
+---
+apiVersion: maas.opendatahub.io/v1alpha1
+kind: MaaSAuthPolicy
+metadata:
+  annotations:
+    openshift.io/description: Granite with a 300 tokens/minute limit, to show token
+      rate limiting
+    openshift.io/display-name: demo-ratelimit
+  labels:
+    ai-grid/subscription: demo-ratelimit-xj6n1l
+    app.kubernetes.io/managed-by: ai-grid-provider-backend
+  name: demo-ratelimit-xj6n1l-policy
+  namespace: models-as-a-service
+spec:
+  modelRefs:
+  - name: granite-3-3-2b
+    namespace: models-as-a-service
+  subjects:
+    groups:
+    - name: 42c3e46f-2477-44d7-a85b-d3b43f6b31fa/ai-grid-users
+    users: []
