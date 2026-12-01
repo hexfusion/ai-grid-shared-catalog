@@ -1,0 +1,44 @@
+apiVersion: maas.opendatahub.io/v1alpha1
+kind: MaaSSubscription
+metadata:
+  annotations:
+    ai-grid/version: "1"
+    maas.opendatahub.io/retain-api-keys-on-delete: "true"
+    openshift.io/description: Granite 3.3 2B Instruct on the grid GPUs
+    openshift.io/display-name: tenant-2-granite
+  name: tenant-2-granite-gpnf77
+  namespace: models-as-a-service
+spec:
+  modelRefs:
+  - name: granite-3-3-2b
+    namespace: models-as-a-service
+    tokenRateLimits:
+    - limit: 20000
+      window: 1m
+  organization:
+    id: 53d4f57e-3588-55e8-b96c-4ec54a7c42fa
+  owner:
+    groups:
+    - name: 53d4f57e-3588-55e8-b96c-4ec54a7c42fa/ai-grid-users
+    users: []
+  priority: 0
+---
+apiVersion: maas.opendatahub.io/v1alpha1
+kind: MaaSAuthPolicy
+metadata:
+  annotations:
+    openshift.io/description: Granite 3.3 2B Instruct on the grid GPUs
+    openshift.io/display-name: tenant-2-granite
+  labels:
+    ai-grid/subscription: tenant-2-granite-gpnf77
+    app.kubernetes.io/managed-by: ai-grid-provider-backend
+  name: tenant-2-granite-gpnf77-policy
+  namespace: models-as-a-service
+spec:
+  modelRefs:
+  - name: granite-3-3-2b
+    namespace: models-as-a-service
+  subjects:
+    groups:
+    - name: 53d4f57e-3588-55e8-b96c-4ec54a7c42fa/ai-grid-users
+    users: []
