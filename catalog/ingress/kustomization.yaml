@@ -4,3 +4,4 @@ resources:
 - ../models/demo-1106-cpu/catalog
 - ../models/demo-run-cpu/catalog
 - ../models/e2e-ccp-cpu/catalog
+- ../models/granite-3-3-2b/catalog
