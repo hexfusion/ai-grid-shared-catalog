@@ -1,0 +1,46 @@
+apiVersion: maas.opendatahub.io/v1alpha1
+kind: MaaSSubscription
+metadata:
+  annotations:
+    ai-grid/version: "1"
+    maas.opendatahub.io/retain-api-keys-on-delete: "true"
+    openshift.io/description: Granite with a 5,000 tokens per hour budget, to watch
+      the balance fall
+    openshift.io/display-name: demo-budget
+  name: demo-budget-51l4uq
+  namespace: models-as-a-service
+spec:
+  modelRefs:
+  - name: granite-3-3-2b
+    namespace: models-as-a-service
+    tokenRateLimits:
+    - limit: 5000
+      window: 1h
+  organization:
+    id: 42c3e46f-2477-44d7-a85b-d3b43f6b31fa
+  owner:
+    groups:
+    - name: 42c3e46f-2477-44d7-a85b-d3b43f6b31fa/ai-grid-users
+    users: []
+  priority: 0
+---
+apiVersion: maas.opendatahub.io/v1alpha1
+kind: MaaSAuthPolicy
+metadata:
+  annotations:
+    openshift.io/description: Granite with a 5,000 tokens per hour budget, to watch
+      the balance fall
+    openshift.io/display-name: demo-budget
+  labels:
+    ai-grid/subscription: demo-budget-51l4uq
+    app.kubernetes.io/managed-by: ai-grid-provider-backend
+  name: demo-budget-51l4uq-policy
+  namespace: models-as-a-service
+spec:
+  modelRefs:
+  - name: granite-3-3-2b
+    namespace: models-as-a-service
+  subjects:
+    groups:
+    - name: 42c3e46f-2477-44d7-a85b-d3b43f6b31fa/ai-grid-users
+    users: []
