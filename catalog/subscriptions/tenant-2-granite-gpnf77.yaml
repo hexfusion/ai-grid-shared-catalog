@@ -4,7 +4,7 @@ metadata:
   annotations:
     ai-grid/version: "1"
     maas.opendatahub.io/retain-api-keys-on-delete: "true"
-    openshift.io/description: Granite 3.3 2B Instruct on the grid GPUs
+    openshift.io/description: Granite 3.3 2B
     openshift.io/display-name: tenant-2-granite
   name: tenant-2-granite-gpnf77
   namespace: models-as-a-service
@@ -27,7 +27,7 @@ apiVersion: maas.opendatahub.io/v1alpha1
 kind: MaaSAuthPolicy
 metadata:
   annotations:
-    openshift.io/description: Granite 3.3 2B Instruct on the grid GPUs
+    openshift.io/description: Granite 3.3 2B
     openshift.io/display-name: tenant-2-granite
   labels:
     ai-grid/subscription: tenant-2-granite-gpnf77

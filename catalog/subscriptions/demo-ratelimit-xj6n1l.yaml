@@ -4,8 +4,7 @@ metadata:
   annotations:
     ai-grid/version: "1"
     maas.opendatahub.io/retain-api-keys-on-delete: "true"
-    openshift.io/description: Granite with a 300 tokens/minute limit, to show token
-      rate limiting
+    openshift.io/description: Granite 3.3 2B, per-minute token limit
     openshift.io/display-name: demo-ratelimit
   name: demo-ratelimit-xj6n1l
   namespace: models-as-a-service
@@ -28,8 +27,7 @@ apiVersion: maas.opendatahub.io/v1alpha1
 kind: MaaSAuthPolicy
 metadata:
   annotations:
-    openshift.io/description: Granite with a 300 tokens/minute limit, to show token
-      rate limiting
+    openshift.io/description: Granite 3.3 2B, per-minute token limit
     openshift.io/display-name: demo-ratelimit
   labels:
     ai-grid/subscription: demo-ratelimit-xj6n1l

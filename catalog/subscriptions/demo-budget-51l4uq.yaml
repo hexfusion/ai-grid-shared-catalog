@@ -4,8 +4,7 @@ metadata:
   annotations:
     ai-grid/version: "1"
     maas.opendatahub.io/retain-api-keys-on-delete: "true"
-    openshift.io/description: Granite with a 5,000 tokens per hour budget, to watch
-      the balance fall
+    openshift.io/description: Granite 3.3 2B, hourly token budget
     openshift.io/display-name: demo-budget
   name: demo-budget-51l4uq
   namespace: models-as-a-service
@@ -28,8 +27,7 @@ apiVersion: maas.opendatahub.io/v1alpha1
 kind: MaaSAuthPolicy
 metadata:
   annotations:
-    openshift.io/description: Granite with a 5,000 tokens per hour budget, to watch
-      the balance fall
+    openshift.io/description: Granite 3.3 2B, hourly token budget
     openshift.io/display-name: demo-budget
   labels:
     ai-grid/subscription: demo-budget-51l4uq

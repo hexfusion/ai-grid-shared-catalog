@@ -19,8 +19,7 @@ apiVersion: maas.opendatahub.io/v1alpha1
 kind: MaaSModelRef
 metadata:
   annotations:
-    openshift.io/description: 'IBM Granite 3.3 2B Instruct on NVIDIA GPUs: A5000 (site-a),
-      T4 (site-c, site-e)'
+    openshift.io/description: IBM Granite 3.3 2B Instruct
     openshift.io/display-name: Granite 3.3 2B Instruct (GPU)
   labels:
     ai-grid/model: granite-3-3-2b

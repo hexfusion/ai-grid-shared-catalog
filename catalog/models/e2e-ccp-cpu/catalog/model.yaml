@@ -19,7 +19,7 @@ apiVersion: maas.opendatahub.io/v1alpha1
 kind: MaaSModelRef
 metadata:
   annotations:
-    openshift.io/description: Shared-env e2e CPU model (SmolLM2-135M)
+    openshift.io/description: Small chat model
     openshift.io/display-name: e2e-ccp-cpu
   labels:
     ai-grid/model: e2e-ccp-cpu

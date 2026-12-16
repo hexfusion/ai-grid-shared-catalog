@@ -4,7 +4,7 @@ metadata:
   annotations:
     ai-grid/version: "2"
     maas.opendatahub.io/retain-api-keys-on-delete: "true"
-    openshift.io/description: Chat model for Org UI testing (e2e-ccp-cpu, SmolLM2-135M-Instruct)
+    openshift.io/description: Small chat model
     openshift.io/display-name: grid-tenant-1-chat
   name: grid-tenant-1-chat
   namespace: models-as-a-service
@@ -27,7 +27,7 @@ apiVersion: maas.opendatahub.io/v1alpha1
 kind: MaaSAuthPolicy
 metadata:
   annotations:
-    openshift.io/description: Chat model for Org UI testing (e2e-ccp-cpu, SmolLM2-135M-Instruct)
+    openshift.io/description: Small chat model
     openshift.io/display-name: grid-tenant-1-chat
   labels:
     ai-grid/subscription: grid-tenant-1-chat

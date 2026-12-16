@@ -4,8 +4,7 @@ metadata:
   annotations:
     ai-grid/version: "1"
     maas.opendatahub.io/retain-api-keys-on-delete: "true"
-    openshift.io/description: Benchmark subscription (unlimited) for curvebender aiperf
-      sweeps
+    openshift.io/description: Granite 3.3 2B, no token limit
     openshift.io/display-name: bench-granite
   name: bench-granite-ug1w98
   namespace: models-as-a-service
@@ -26,8 +25,7 @@ apiVersion: maas.opendatahub.io/v1alpha1
 kind: MaaSAuthPolicy
 metadata:
   annotations:
-    openshift.io/description: Benchmark subscription (unlimited) for curvebender aiperf
-      sweeps
+    openshift.io/description: Granite 3.3 2B, no token limit
     openshift.io/display-name: bench-granite
   labels:
     ai-grid/subscription: bench-granite-ug1w98
